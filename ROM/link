@@ -27,3 +27,4 @@ input dev7_m_gw_lib
 input dev7_m_cs_lib
 input dev7_m_ii_lib
 input dev7_m_tb_#0_lib
+input dev7_m_ri_powneg_rel

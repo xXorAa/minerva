@@ -3,6 +3,8 @@
 
         xref    ri_exp,ri_errov,ri_ln,ri_mult,ri_one,ri_recip,ri_squar,ri_swap
 
+        xref    ri_negpw
+
         section ri_power
 
 * Raise a to power b... check if b is integer, and do faster code if so
@@ -20,11 +22,11 @@
 
 ri_powfp
         move.l  2(a6,a1.l),d1   get mantissa of b
+        beq.s   fp_to_i         a zero mantissa means b = 0
         move.w  0(a6,a1.l),d2   get exponent of b
-        beq.s   fp_to_un        it's zero
         move.w  #$80f,d0        set up shift to make integer
         sub.w   d2,d0
-        blt.s   fp_to_fp        too big (should we abs(a)? power is even?)
+        blt.s   fp_to_fp        outside signed word range
         cmp.w   #$f,d0
         bgt.s   fp_to_fp        too small
         tst.w   d1
@@ -112,12 +114,11 @@ zero_pow
         bgt.s   rts0            0^+ve is finished, 0^0 and 0^-ve are no good
         jmp     ri_errov(pc)
 
-fp_to_un
-        tst.l   d1              check in case b is unnormal
-        beq.s   fp_to_i         nope, go do a^0
+* The early zero test frees four bytes for the branch without moving MDV.
 fp_to_fp
         move.l  2+6(a6,a1.l),d0 are we doing 0 ^ b?
         beq.s   zero_pow        yes, go check sign of power
+        bmi.l   ri_negpw(pc)    negative base needs an integral power
         jsr     ri_swap(pc)     save power
         jsr     ri_ln(pc)       log a
         bne.s   zapit           complains if trying to log zero or negative

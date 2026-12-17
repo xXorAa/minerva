@@ -276,7 +276,8 @@ ib.lib \
 gw.lib \
 cs.lib \
 ii.lib \
-$(TB_LIB)
+$(TB_LIB) \
+ri/powneg.rel
 
 .PHONY: all FORCE
 all : minerva.rom
