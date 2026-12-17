@@ -463,7 +463,7 @@ bf_dimn
         bhi.s   pushint1        too many
         lsl.w   #2,d7           which one?
         beq.s   pushint1        hmmm... there isn't a zero dimension
-        add.w   d7,d1
+        add.l   d7,d1           keep the carry across a 64K boundary
         move.w  2(a6,d1.l),d5   get max size
 pushint1
         bra.l   pushint0
