@@ -11,6 +11,7 @@
         include 'dev7_m_inc_assert'
         include 'dev7_m_inc_bv'
         include 'dev7_m_inc_err'
+        include 'dev7_m_inc_stop'
 
 c.defcn equ     0       default console channel
 
@@ -231,7 +232,9 @@ ib_ret
         bne.s   sb_rd3          had an error, read a new line (? work ?)
         tst.w   bv_stopn(a6)    why have we come back ?
         beq.s   go              if clear, carry straight on
-        bra.s   resrun          if not clear, then read, run or restore
+        cmpi.w  #s.new,bv_stopn(a6)
+        beq.s   sb_rd3          NEW invalidated the saved command's names
+        bra.s   resrun          otherwise read, run or restore
 
 ib_1
         jsr     ib_start(pc)    start from top of a line
