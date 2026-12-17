@@ -1,0 +1,371 @@
+
+LANGUAGE ?= english
+
+SS_RELS := \
+ss/base.rel \
+ss/ramt.rel \
+ss/init.rel \
+ss/list.rel \
+ss/ext.rel \
+ss/int2.rel \
+ss/job.rel \
+ss/iser.rel \
+ss/util.rel \
+ss/tlist.rel \
+ss/reshd.rel
+
+IO_RELS := \
+io/chanx.rel \
+io/fdriv.rel \
+io/fopen.rel \
+io/name.rel \
+io/queue.rel \
+io/sched.rel \
+io/serio.rel \
+io/trap2.rel \
+io/trap3.rel \
+io/trap4.rel
+
+IP_RELS := \
+ip/int.rel \
+ip/kbrd.rel
+
+MT_RELS := \
+mt/trap.rel \
+mt/inf.rel \
+mt/cjob.rel \
+mt/jinf.rel \
+mt/free.rel \
+mt/trapv.rel \
+mt/susjb.rel \
+mt/alloc.rel \
+mt/dmode.rel \
+mt/ipcom.rel \
+mt/baud.rel \
+mt/rclck.rel \
+mt/lxint.rel \
+mt/cntry.rel
+
+BP_RELS := \
+bp/windw.rel \
+bp/turtl.rel \
+bp/misc.rel \
+bp/print.rel \
+bp/poke.rel \
+bp/grafx.rel \
+bp/files.rel \
+bp/chan.rel \
+bp/beep.rel \
+bp/init.rel \
+bp/read.rel \
+bp/stop.rel \
+bp/let.rel \
+bp/renum.rel \
+bp/list.rel \
+bp/data.rel
+
+MM_RELS := \
+mm/fssb.rel \
+mm/scafr.rel \
+mm/mvjob.rel \
+mm/lnkfr.rel \
+mm/alloc.rel \
+mm/retrn.rel \
+mm/rechp.rel \
+mm/altrn.rel \
+mm/alchp.rel \
+mm/move.rel
+
+CN_RELS := \
+cn/ston.rel \
+cn/itos.rel \
+cn/ftod.rel \
+cn/date.rel
+
+UT_RELS := \
+ut/cstr.rel \
+ut/err.rel \
+ut/link.rel \
+ut/messb.rel \
+ut/windw.rel
+
+BV_RELS := \
+bv/vtype.rel \
+bv/names.rel \
+bv/chstk.rel \
+bv/alvv.rel \
+bv/upnxt.rel
+
+MD_RELS := \
+md/endgp.rel \
+md/formt.rel \
+md/sedes.rel \
+md/serve.rel \
+md/slave.rel \
+md/read.rel \
+md/write.rel
+
+ND_RELS := \
+nd/phys.rel
+
+CA_RELS := \
+ca/carg.rel \
+ca/cncat.rel \
+ca/cnvrt.rel \
+ca/opexe.rel \
+ca/eval.rel \
+ca/etos.rel \
+ca/fun.rel \
+ca/garg.rel \
+ca/gtarg.rel \
+ca/indx.rel \
+ca/stind.rel
+
+RI_RELS := \
+ri/swap.rel \
+ri/nabs.rel \
+ri/mldv.rel \
+ri/add.rel \
+ri/power.rel \
+ri/int.rel \
+ri/trig.rel \
+ri/sqrt.rel \
+ri/misc.rel \
+ri/exec.rel
+
+OD_RELS := \
+od/ser.rel \
+od/pipe.rel \
+od/conx.rel \
+od/net.rel
+
+SD_RELS := \
+sd/fresh.rel \
+sd/entry.rel \
+sd/enq.rel \
+sd/wdef.rel \
+sd/curw.rel \
+sd/pos.rel \
+sd/area.rel \
+sd/fill.rel \
+sd/setfo.rel \
+sd/setco.rel \
+sd/setat.rel
+
+DD_RELS := \
+dd/mdv.rel \
+dd/mdvio.rel \
+dd/mdvop.rel \
+dd/mdvcl.rel \
+dd/mdvsc.rel \
+dd/mdvrn.rel \
+dd/mdvbu.rel
+
+PA_RELS := \
+pa/grtab.rel \
+pa/table.rel \
+pa/strip.rel \
+pa/mist.rel \
+pa/kywrd.rel \
+pa/graph.rel \
+pa/code.rel \
+pa/chnlt.rel \
+pa/chnam.rel
+
+PF_RELS := \
+pf/nwlin.rel \
+pf/relst.rel
+
+SB_RELS := \
+sb/start.rel \
+sb/unvr.rel
+
+BF_RELS := \
+bf/erfun.rel \
+bf/date.rel \
+bf/keyrw.rel \
+bf/most.rel \
+
+IB_RELS := \
+ib/error.rel \
+ib/when.rel \
+ib/golin.rel \
+ib/call.rel \
+ib/npass.rel \
+ib/start.rel \
+ib/gost.rel \
+ib/end.rel \
+ib/let.rel \
+ib/array.rel \
+ib/symbl.rel \
+ib/sel.rel \
+ib/restr.rel \
+ib/name.rel \
+ib/wscan.rel \
+ib/next.rel \
+ib/proc.rel \
+ib/def.rel \
+ib/chinl.rel \
+ib/dim.rel \
+ib/exit.rel \
+ib/for.rel \
+ib/goto.rel \
+ib/if.rel \
+ib/kywrd.rel \
+ib/stop.rel
+
+GW_RELS := \
+gw/pixel.rel \
+gw/pixad.rel \
+gw/choct.rel \
+gw/pitt.rel \
+gw/trans.rel \
+gw/fig.rel \
+gw/flood.rel \
+gw/scale.rel \
+gw/gcur.rel
+
+CS_RELS := \
+cs/char.rel \
+cs/color.rel \
+cs/area.rel
+
+II_RELS := \
+ii/clock.rel \
+ii/drive.rel
+
+TB_RELS := \
+tb/multi.rel \
+tb/$(LANGUAGE)/kbenc.rel \
+tb/kbd.rel \
+tb/itrn.rel \
+tb/otrn.rel \
+tb/trn.rel \
+tb/$(LANGUAGE)/msg.rel \
+tb/f0.rel \
+tb/f1.rel
+
+VERSION_RELS := \
+ROM/ver.rel \
+ROM/ver_$(LANGUAGE).rel
+
+TB_LIB := tb-$(LANGUAGE).lib
+
+MIN_LIBS := \
+ss.lib \
+io.lib \
+ip.lib \
+mt.lib \
+bp.lib \
+mm.lib \
+cn.lib \
+ut.lib \
+bv.lib \
+md.lib \
+nd.lib \
+ca.lib \
+ri.lib \
+od.lib \
+sd.lib \
+dd.lib \
+pa.lib \
+pf.lib \
+sb.lib \
+bf.lib \
+ib.lib \
+gw.lib \
+cs.lib \
+ii.lib \
+$(TB_LIB)
+
+.PHONY: all FORCE
+all : minerva.rom
+
+minerva.rom : ${VERSION_RELS} ${MIN_LIBS} makefile.unix FORCE
+	qlink -prog $@ ${VERSION_RELS} ${MIN_LIBS}
+
+FORCE:
+
+ss.lib : ${SS_RELS}
+	cat ${SS_RELS} > ss.lib
+
+io.lib : ${IO_RELS}
+	cat ${IO_RELS} > io.lib
+
+ip.lib : ${IP_RELS}
+	cat ${IP_RELS} > ip.lib
+
+mt.lib : ${MT_RELS}
+	cat ${MT_RELS} > mt.lib
+
+bp.lib : ${BP_RELS}
+	cat ${BP_RELS} > bp.lib
+
+mm.lib : ${MM_RELS}
+	cat ${MM_RELS} > mm.lib
+
+cn.lib : ${CN_RELS}
+	cat ${CN_RELS} > cn.lib
+
+ut.lib : ${UT_RELS}
+	cat ${UT_RELS} > ut.lib
+
+bv.lib : ${BV_RELS}
+	cat ${BV_RELS} > bv.lib
+
+md.lib : ${MD_RELS}
+	cat ${MD_RELS} > md.lib
+
+nd.lib : ${ND_RELS}
+	cat ${ND_RELS} > nd.lib
+
+ca.lib : ${CA_RELS}
+	cat ${CA_RELS} > ca.lib
+
+ri.lib : ${RI_RELS}
+	cat ${RI_RELS} > ri.lib
+
+od.lib : ${OD_RELS}
+	cat ${OD_RELS} > od.lib
+
+sd.lib : ${SD_RELS}
+	cat ${SD_RELS} > sd.lib
+
+dd.lib : ${DD_RELS}
+	cat ${DD_RELS} > dd.lib
+
+pa.lib : ${PA_RELS}
+	cat ${PA_RELS} > pa.lib
+
+pf.lib : ${PF_RELS}
+	cat ${PF_RELS} > pf.lib
+
+sb.lib : ${SB_RELS}
+	cat ${SB_RELS} > sb.lib
+
+bf.lib : ${BF_RELS}
+	cat ${BF_RELS} > bf.lib
+
+ib.lib : ${IB_RELS}
+	cat ${IB_RELS} > ib.lib
+
+gw.lib : ${GW_RELS}
+	cat ${GW_RELS} > gw.lib
+
+cs.lib : ${CS_RELS}
+	cat ${CS_RELS} > cs.lib
+
+ii.lib : ${II_RELS}
+	cat ${II_RELS} > ii.lib
+
+$(TB_LIB) : ${TB_RELS}
+	cat ${TB_RELS} > $@
+
+# Translate native QL include names for the Unix assembler.
+%.rel : %.asm $(wildcard inc/*) makefile.unix
+	@set -e; \
+	source=$$(mktemp "$<.XXXXXX.asm"); \
+	trap 'rm -f "$$source"' EXIT HUP INT TERM; \
+	sed -e "/^[[:space:]]*[Ii][Nn][Cc][Ll][Uu][Dd][Ee][[:space:]]/s|win1_m_inc_|$(CURDIR)/inc/|" \
+	    -e "/^[[:space:]]*[Ii][Nn][Cc][Ll][Uu][Dd][Ee][[:space:]]/s|dev7_m_inc_|$(CURDIR)/inc/|" "$<" > "$$source"; \
+	qmac "$$source" -nolist -bin "$@"
