@@ -86,6 +86,10 @@ parms
         moveq   #err.bp,d0
         subq.w  #2<<2,d3
         bne.s   tstrts          if not 6 params then error
+        move.l  -20(a6,a1.l),d3 month supplied by BASIC
+        subq.l  #1,d3
+        cmpi.l  #11,d3
+        bhi.s   tstrts          err.bp for months outside 1..12
 
 * Make this bit available to bootup i2c date copy
 * d0 -  o- zero
